@@ -66,4 +66,14 @@ To make the assistant your own, edit Part 1 at the top of `streamlit_app.py`: th
 | `setup_check.py` | Saves your API key and checks that you can reach the model. |
 | `requirements.txt` | The Python packages the project uses. Your Codespace installs them for you. |
 
+Files for later milestones. You will use these in class, so you can leave them alone until then.
+
+| File | Milestone | What it is |
+| --- | --- | --- |
+| `experiment.py` | 2. Prompt experiments | Compares two system prompts on the same messages. Run it with `python experiment.py`. |
+| `experiments.md` | 2. Prompt experiments | Where you write down each experiment and your winning prompt. |
+| `rubric.md` | 3. Rubric | Where you write the criteria for a good reply. |
+| `collect_replies.py` | 3. Rubric | Saves five replies from your assistant to `replies.md`, so two people can score the same text. Run it with `python collect_replies.py`. |
+| `scores.md` | 3. Rubric | Your scores and a second person's scores for those five replies. |
+
 As your project grows, make this README your own: say what your assistant does, link to your live app, and note where an AI assistant helped you.
