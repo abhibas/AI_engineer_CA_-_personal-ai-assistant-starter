@@ -15,7 +15,7 @@ Write three or four. Give each one a short name after the colon in its heading. 
 
 At least one criterion should cover something your assistant must not do.
 
-Here is one finished criterion, from the study buddy we used in class. Delete it when yours are written.
+Here is one finished criterion, from the study buddy we used in class. Delete this example (from the "Example" heading down to the line of dashes) before you send your rubric to anyone.
 
 ### Example: Answers first
 
