@@ -17,9 +17,7 @@ import openai
 from dotenv import load_dotenv
 
 # ---------- Settings ----------
-# Change these only if you changed the model or provider in streamlit_app.py.
-MODEL = "google/gemma-4-26b-a4b-it:floor"
-BASE_URL = "https://openrouter.ai/api/v1"
+# The model, provider and key come from .env, the same as your app.
 MAX_REPLY_TOKENS = 300  # your app uses 300 too, so a long reply can stop mid-sentence
 REPLIES_FILE = "replies.md"
 
@@ -62,9 +60,12 @@ if SYSTEM_PROMPT.strip() == STARTER_PROMPT:
         sys.exit(0)
 
 load_dotenv()
-key = os.environ.get("OPENROUTER_API_KEY")
-if not key:
-    print("No API key found. Run this and follow what it prints, then try again:")
+key = os.environ.get("LLM_API_KEY")
+BASE_URL = os.environ.get("LLM_BASE_URL")
+MODEL = os.environ.get("LLM_MODEL")
+if not (key and BASE_URL and MODEL):
+    print("Your .env file is missing the key, the base URL or the model.")
+    print("Run this and follow what it prints, then try again:")
     print("    python setup_check.py")
     sys.exit(1)
 
@@ -129,7 +130,7 @@ with open(REPLIES_FILE, "w", encoding="utf-8") as file:
 print()
 if len(failed) == len(TEST_INPUTS):
     print("None of the messages got a reply. The error is printed above.")
-    print("Check the MODEL line at the top of this file and your key, then run this again and type yes.")
+    print("Run python setup_check.py to test your key and model, then run this again and type yes.")
 elif failed:
     numbers = ", ".join(str(number) for number in failed)
     print(f"No reply for message number(s): {numbers}. The error is printed above.")
