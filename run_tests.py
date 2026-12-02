@@ -31,6 +31,8 @@ CRITERIA = [
 STARTER_CRITERIA = ["criterion 1", "criterion 2", "criterion 3"]
 KINDS = ["typical", "edge", "known_failure"]
 HALVES = ["tuning", "held_out"]
+STARTER_INPUTS = ["How many hours should I study for a stats midterm?", "ok"]
+STARTER_TURNS = [["I have a chemistry exam on Friday.", "What should I do tonight?"]]
 
 if len(sys.argv) != 3:
     sys.exit("Use it like this: python run_tests.py held_out baseline")
@@ -94,6 +96,17 @@ if not cases:
 if os.path.exists(output_path):
     # Running again would replace the scores you filled in by hand.
     sys.exit(f"{output_path} already exists. Pick a new run name.")
+
+# The three cases that come with the starter are about a study buddy.
+examples = [case for case in cases if case.get("input") in STARTER_INPUTS or case.get("turns") in STARTER_TURNS]
+if examples:
+    numbers = ", ".join(str(case["id"]) for case in examples)
+    print(f"Case(s) {numbers} in test_set.json are the starter's examples, written for a study buddy.")
+    print("Your test set should have cases written for your own assistant.")
+    answer = input("Type yes to run the examples anyway, or press Enter to stop and replace them: ")
+    if answer.strip().lower() != "yes":
+        print("Stopped. Replace the example cases in test_set.json, then run this again.")
+        sys.exit(0)
 
 # ---------- Check the key before the first call ----------
 from dotenv import load_dotenv

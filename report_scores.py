@@ -59,6 +59,7 @@ print(f"\nPass rate: {len(passing)} of {total} replies pass every criterion ({pe
 print("Failed cases:", ", ".join(str(r["id"]) for r in failing) or "none")
 
 if never_failed:
-    print("\nPassed on every reply:", ", ".join(never_failed))
-    print("A criterion that never fails isn't telling you anything yet.")
-    print("Can you write a test case that should make it fail?")
+    print("\nPassed on every reply in this run:", ", ".join(never_failed))
+    print("That is not a mistake, and you don't have to fix anything.")
+    print("But a criterion that has never failed hasn't shown that it can catch a bad reply.")
+    print("For each one, try adding a test case that is meant to make it fail, then run again.")
