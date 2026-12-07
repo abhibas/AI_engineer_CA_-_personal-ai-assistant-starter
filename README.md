@@ -95,5 +95,8 @@ Files for later milestones. You will use these in class, so you can leave them a
 | `test_set.json` | 4. Test set | Your test cases: the message each one sends, what a good reply must do, and which half it belongs to. |
 | `run_tests.py` | 4. Test set | Runs the tuning half, the held-out half or one case through your assistant and saves the replies in the `results` folder. Run it with `python run_tests.py held_out baseline`. |
 | `report_scores.py` | 4. Test set | Adds up the scores you typed into a results file and prints the pass rate. Run it with `python report_scores.py results/baseline_held_out.json`. |
+| `milestone_5/app_part_3.txt` | 5 | The new last part of `streamlit_app.py`. You paste it over your own Part 3, so the app uses `assistant.py`. |
+| `milestone_5/app_after_the_change.py` | 5 | The whole app after that change, to compare with yours. |
+| `milestone_5/practice_api.py` | 5 | A practice API that runs in your Codespace. It costs nothing and can fail on purpose. Run it with `python milestone_5/practice_api.py`. |
 
 As your project grows, make this README your own: say what your assistant does, link to your live app, and note where an AI assistant helped you.
