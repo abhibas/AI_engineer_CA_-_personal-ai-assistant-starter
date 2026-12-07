@@ -86,7 +86,7 @@ class Handler(BaseHTTPRequestHandler):
             oldest = oldest[:60] + "..."
         plural = "" if len(chat) == 1 else "s"
         text = (
-            f"Practice reply. I can see {len(chat)} message{plural} from this chat, "
+            f"<PRACTICE REPLY> I can see {len(chat)} message{plural} from this chat, "
             f"about {tokens_in} tokens with the system prompt. "
             f'The oldest message I can see is: "{oldest}"'
         )
