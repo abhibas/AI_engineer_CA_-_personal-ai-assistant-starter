@@ -5,3 +5,6 @@
 # Python and notebook clutter
 __pycache__/
 .ipynb_checkpoints/
+
+# The log of replies that assistant.py writes while you test
+chat_log.jsonl

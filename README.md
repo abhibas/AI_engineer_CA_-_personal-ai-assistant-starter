@@ -91,7 +91,7 @@ Files for later milestones. You will use these in class, so you can leave them a
 | `rubric.md` | 3. Rubric | Where you write the criteria for a good reply. |
 | `collect_replies.py` | 3. Rubric | Saves five replies from your assistant to `replies.md`, so two people can score the same text. Run it with `python collect_replies.py`. |
 | `scores.md` | 3. Rubric | Your scores and a second person's scores for those five replies. |
-| `assistant.py` | 4. Test set | Your system prompt and the call to the model, in one place. The app and the tests both use it. |
+| `assistant.py` | 4. Test set, then Milestone 5 | Your system prompt and the call to the model, in one place. The app and the tests both use it. It also holds the settings for memory, retries, cost and the practice API. |
 | `test_set.json` | 4. Test set | Your test cases: the message each one sends, what a good reply must do, and which half it belongs to. |
 | `run_tests.py` | 4. Test set | Runs the tuning half, the held-out half or one case through your assistant and saves the replies in the `results` folder. Run it with `python run_tests.py held_out baseline`. |
 | `report_scores.py` | 4. Test set | Adds up the scores you typed into a results file and prints the pass rate. Run it with `python report_scores.py results/baseline_held_out.json`. |
